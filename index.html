@@ -1,0 +1,506 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sistema de Laboratorio – CRUD por pestañas</title>
+  <link rel="stylesheet" href="style.css" />
+  <script defer src="script.js"></script>
+</head>
+<body>
+  <header>
+    <h1>Sistema de Laboratorio</h1>
+    <nav>
+      <ul>
+        <li><a href="#" data-target="clientes" onclick="showModule('clientes')">Clientes</a></li>
+        <li><a href="#" data-target="usuarios" onclick="showModule('usuarios')">Usuarios</a></li>
+        <li><a href="#" data-target="analisis" onclick="showModule('analisis')">Análisis</a></li>
+        <li><a href="#" data-target="pte" onclick="showModule('pte')">PTE</a></li>
+        <li><a href="#" data-target="ordenes" onclick="showModule('ordenes')">Órdenes</a></li>
+        <li><a href="#" data-target="muestras" onclick="showModule('muestras')">Muestras</a></li>
+        <li><a href="#" data-target="resultados" onclick="showModule('resultados')">Resultados</a></li>
+        <li><a href="#" data-target="informes" onclick="showModule('informes')">Informes</a></li>
+        <li><a href="#" data-target="entregas" onclick="showModule('entregas')">Entregas</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main>
+
+    <!-- CLIENTES -->
+    <section id="clientes" class="module active">
+      <div class="card">
+        <h2>Clientes</h2>
+        <p class="muted">Gestión de clientes.</p>
+        <div class="tabs">
+          <button data-tab="clientes-captura">Captura</button>
+          <button data-tab="clientes-consulta">Consulta</button>
+          <button data-tab="clientes-edicion">Edición</button>
+          <button data-tab="clientes-eliminacion">Eliminación</button>
+        </div>
+        <div id="clientes-captura" class="tab-content">
+          <form class="grid">
+            <div><label>Razón social</label><input placeholder="Agroambiental S.A.S." /></div>
+            <div><label>NIT</label><input placeholder="900123456-7" /></div>
+            <div><label>Dirección</label><input placeholder="Calle 10 # 20-30" /></div>
+            <div><label>Ciudad</label><input placeholder="Valledupar" /></div>
+            <div><label>Contacto</label><input placeholder="Ana Ruiz" /></div>
+            <div><label>Teléfono</label><input placeholder="3001234567" /></div>
+            <div class="full"><label>Email</label><input type="email" placeholder="contacto@empresa.com" /></div>
+            <div class="full actions"><button class="btn">Guardar</button></div>
+          </form>
+        </div>
+        <div id="clientes-consulta" class="tab-content">
+          <div class="table-wrap"><table>
+            <thead><tr><th>ID</th><th>Razón social</th><th>NIT</th><th>Ciudad</th><th>Contacto</th><th>Teléfono</th><th>Email</th></tr></thead>
+            <tbody>
+              <tr><td>1</td><td>Agroambiental S.A.S.</td><td>900123456-7</td><td>Valledupar</td><td>Ana Ruiz</td><td>3001234567</td><td>ana@agro.com</td></tr>
+              <tr><td>2</td><td>BioSuelo Ltda.</td><td>800987654-3</td><td>Barranquilla</td><td>Carlos Mora</td><td>3159876543</td><td>cmora@biosuelo.com</td></tr>
+            </tbody>
+          </table></div>
+        </div>
+        <div id="clientes-edicion" class="tab-content">
+          <form class="grid">
+            <div class="full"><label>Selecciona cliente</label><select><option>1 - Agroambiental S.A.S.</option><option>2 - BioSuelo Ltda.</option></select></div>
+            <div><label>Razón social</label><input value="Agroambiental S.A.S." /></div>
+            <div><label>NIT</label><input value="900123456-7" /></div>
+            <div><label>Ciudad</label><input value="Valledupar" /></div>
+            <div><label>Contacto</label><input value="Ana Ruiz" /></div>
+            <div><label>Teléfono</label><input value="3001234567" /></div>
+            <div class="full"><label>Email</label><input value="ana@agro.com" /></div>
+            <div class="full actions"><button class="btn">Actualizar</button></div>
+          </form>
+        </div>
+        <div id="clientes-eliminacion" class="tab-content">
+          <div class="table-wrap"><table>
+            <thead><tr><th></th><th>ID</th><th>Razón social</th><th>NIT</th></tr></thead>
+            <tbody>
+              <tr><td><input type="checkbox" /></td><td>1</td><td>Agroambiental S.A.S.</td><td>900123456-7</td></tr>
+              <tr><td><input type="checkbox" /></td><td>2</td><td>BioSuelo Ltda.</td><td>800987654-3</td></tr>
+            </tbody>
+          </table></div>
+          <div class="actions"><button class="btn alt">Eliminar seleccionados</button></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- USUARIOS -->
+    <section id="usuarios" class="module">
+      <div class="card">
+        <h2>Usuarios</h2>
+        <p class="muted">Gestión de usuarios del sistema.</p>
+        <div class="tabs">
+          <button data-tab="usuarios-captura">Captura</button>
+          <button data-tab="usuarios-consulta">Consulta</button>
+          <button data-tab="usuarios-edicion">Edición</button>
+          <button data-tab="usuarios-eliminacion">Eliminación</button>
+        </div>
+        <div id="usuarios-captura" class="tab-content">
+          <form class="grid">
+            <div><label>Nombre</label><input placeholder="Laura Pérez" /></div>
+            <div><label>Email</label><input type="email" placeholder="lperez@lab.com" /></div>
+            <div><label>Rol</label><select><option>Admin</option><option>Analista</option><option>Técnico</option></select></div>
+            <div><label>Activo</label><select><option>Sí</option><option>No</option></select></div>
+            <div class="full actions"><button class="btn">Guardar</button></div>
+          </form>
+        </div>
+        <div id="usuarios-consulta" class="tab-content">
+          <div class="table-wrap"><table>
+            <thead><tr><th>ID</th><th>Nombre</th><th>Email</th><th>Rol</th><th>Activo</th></tr></thead>
+            <tbody>
+              <tr><td>1</td><td>Laura Pérez</td><td>lperez@lab.com</td><td>Analista</td><td>Sí</td></tr>
+              <tr><td>2</td><td>Jorge Díaz</td><td>jdiaz@lab.com</td><td>Admin</td><td>Sí</td></tr>
+              <tr><td>3</td><td>María Gómez</td><td>mgomez@lab.com</td><td>Técnico</td><td>No</td></tr>
+            </tbody>
+          </table></div>
+        </div>
+        <div id="usuarios-edicion" class="tab-content">
+          <form class="grid">
+            <div class="full"><label>Selecciona usuario</label><select><option>1 - Laura Pérez</option><option>2 - Jorge Díaz</option><option>3 - María Gómez</option></select></div>
+            <div><label>Nombre</label><input value="Laura Pérez" /></div>
+            <div><label>Email</label><input value="lperez@lab.com" /></div>
+            <div><label>Rol</label><select><option selected>Analista</option><option>Admin</option><option>Técnico</option></select></div>
+            <div><label>Activo</label><select><option selected>Sí</option><option>No</option></select></div>
+            <div class="full actions"><button class="btn">Actualizar</button></div>
+          </form>
+        </div>
+        <div id="usuarios-eliminacion" class="tab-content">
+          <div class="table-wrap"><table>
+            <thead><tr><th></th><th>ID</th><th>Nombre</th><th>Email</th></tr></thead>
+            <tbody>
+              <tr><td><input type="checkbox" /></td><td>1</td><td>Laura Pérez</td><td>lperez@lab.com</td></tr>
+              <tr><td><input type="checkbox" /></td><td>3</td><td>María Gómez</td><td>mgomez@lab.com</td></tr>
+            </tbody>
+          </table></div>
+          <div class="actions"><button class="btn alt">Eliminar seleccionados</button></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ANALISIS -->
+    <section id="analisis" class="module">
+      <div class="card">
+        <h2>Análisis</h2>
+        <p class="muted">Catálogo de análisis disponibles.</p>
+        <div class="tabs">
+          <button data-tab="analisis-captura">Captura</button>
+          <button data-tab="analisis-consulta">Consulta</button>
+          <button data-tab="analisis-edicion">Edición</button>
+          <button data-tab="analisis-eliminacion">Eliminación</button>
+        </div>
+        <div id="analisis-captura" class="tab-content">
+          <form class="grid">
+            <div><label>Código</label><input placeholder="PH-AG" /></div>
+            <div><label>Nombre</label><input placeholder="pH en agua" /></div>
+            <div><label>Método</label><input placeholder="SM 4500-H+" /></div>
+            <div><label>Tiempo estándar (días)</label><input type="number" min="0" placeholder="2" /></div>
+            <div class="full"><label>Precio base</label><input type="number" min="0" step="1000" placeholder="45000" /></div>
+            <div class="full actions"><button class="btn">Guardar</button></div>
+          </form>
+        </div>
+        <div id="analisis-consulta" class="tab-content">
+          <div class="table-wrap"><table>
+            <thead><tr><th>ID</th><th>Código</th><th>Nombre</th><th>Método</th><th>Tiempo (días)</th><th>Precio</th></tr></thead>
+            <tbody>
+              <tr><td>10</td><td>PH-AG</td><td>pH en agua</td><td>SM 4500-H+</td><td>2</td><td>45.000</td></tr>
+              <tr><td>11</td><td>MIC-COL</td><td>Coliformes totales</td><td>ISO 9308-1</td><td>3</td><td>85.000</td></tr>
+            </tbody>
+          </table></div>
+        </div>
+        <div id="analisis-edicion" class="tab-content">
+          <form class="grid">
+            <div class="full"><label>Selecciona análisis</label><select><option>10 - PH-AG (pH en agua)</option><option>11 - MIC-COL (Coliformes)</option></select></div>
+            <div><label>Código</label><input value="PH-AG" /></div>
+            <div><label>Nombre</label><input value="pH en agua" /></div>
+            <div><label>Método</label><input value="SM 4500-H+" /></div>
+            <div><label>Tiempo (días)</label><input type="number" value="2" /></div>
+            <div class="full"><label>Precio</label><input type="number" value="45000" /></div>
+            <div class="full actions"><button class="btn">Actualizar</button></div>
+          </form>
+        </div>
+        <div id="analisis-eliminacion" class="tab-content">
+          <div class="table-wrap"><table>
+            <thead><tr><th></th><th>ID</th><th>Código</th><th>Nombre</th></tr></thead>
+            <tbody>
+              <tr><td><input type="checkbox" /></td><td>10</td><td>PH-AG</td><td>pH en agua</td></tr>
+              <tr><td><input type="checkbox" /></td><td>11</td><td>MIC-COL</td><td>Coliformes totales</td></tr>
+            </tbody>
+          </table></div>
+          <div class="actions"><button class="btn alt">Eliminar seleccionados</button></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PTE -->
+    <section id="pte" class="module">
+      <div class="card">
+        <h2>PTE (Propuesta Técnico-Económica)</h2>
+        <p class="muted">Gestión de cotizaciones a clientes.</p>
+        <div class="tabs">
+          <button data-tab="pte-captura">Captura</button>
+          <button data-tab="pte-consulta">Consulta</button>
+          <button data-tab="pte-edicion">Edición</button>
+          <button data-tab="pte-eliminacion">Eliminación</button>
+        </div>
+        <div id="pte-captura" class="tab-content">
+          <form class="grid">
+            <div><label>Código PTE</label><input placeholder="PTE-2025-001" /></div>
+            <div><label>Cliente (ID)</label><input type="number" placeholder="1" /></div>
+            <div><label>Fecha emisión</label><input type="date" /></div>
+            <div><label>Fecha vencimiento</label><input type="date" /></div>
+            <div><label>Estado</label><select><option>Pendiente</option><option>Aprobada</option><option>Rechazada</option></select></div>
+            <div><label>Forma de pago</label><select><option>Transferencia</option><option>Crédito</option><option>Contado</option></select></div>
+            <div class="full"><label>Observaciones</label><textarea rows="3" placeholder="Notas..."></textarea></div>
+            <div class="full actions"><button class="btn">Guardar</button></div>
+          </form>
+        </div>
+        <div id="pte-consulta" class="tab-content">
+          <div class="table-wrap"><table>
+            <thead><tr><th>ID</th><th>Código</th><th>Cliente</th><th>Emisión</th><th>Vencimiento</th><th>Estado</th></tr></thead>
+            <tbody>
+              <tr><td>100</td><td>PTE-2025-001</td><td>1</td><td>2025-08-20</td><td>2025-09-05</td><td>Pendiente</td></tr>
+              <tr><td>101</td><td>PTE-2025-002</td><td>2</td><td>2025-08-22</td><td>2025-09-07</td><td>Aprobada</td></tr>
+            </tbody>
+          </table></div>
+        </div>
+        <div id="pte-edicion" class="tab-content">
+          <form class="grid">
+            <div class="full"><label>Selecciona PTE</label><select><option>100 - PTE-2025-001</option><option>101 - PTE-2025-002</option></select></div>
+            <div><label>Estado</label><select><option>Pendiente</option><option selected>Aprobada</option><option>Rechazada</option></select></div>
+            <div class="full"><label>Observaciones</label><textarea rows="3">Actualizar términos...</textarea></div>
+            <div class="full actions"><button class="btn">Actualizar</button></div>
+          </form>
+        </div>
+        <div id="pte-eliminacion" class="tab-content">
+          <div class="table-wrap"><table>
+            <thead><tr><th></th><th>ID</th><th>Código</th><th>Estado</th></tr></thead>
+            <tbody>
+              <tr><td><input type="checkbox" /></td><td>100</td><td>PTE-2025-001</td><td>Pendiente</td></tr>
+              <tr><td><input type="checkbox" /></td><td>101</td><td>PTE-2025-002</td><td>Aprobada</td></tr>
+            </tbody>
+          </table></div>
+          <div class="actions"><button class="btn alt">Eliminar seleccionados</button></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ORDENES -->
+    <section id="ordenes" class="module">
+      <div class="card">
+        <h2>Órdenes</h2>
+        <p class="muted">Órdenes derivadas de PTE aprobadas.</p>
+        <div class="tabs">
+          <button data-tab="ordenes-captura">Captura</button>
+          <button data-tab="ordenes-consulta">Consulta</button>
+          <button data-tab="ordenes-edicion">Edición</button>
+          <button data-tab="ordenes-eliminacion">Eliminación</button>
+        </div>
+        <div id="ordenes-captura" class="tab-content">
+          <form class="grid">
+            <div><label>Número de orden</label><input placeholder="ORD-2025-030" /></div>
+            <div><label>PTE (ID)</label><input type="number" placeholder="101" /></div>
+            <div><label>Fecha aprobación</label><input type="date" /></div>
+            <div><label>Estado</label><select><option>En proceso</option><option>Completada</option><option>Cancelada</option></select></div>
+            <div class="full actions"><button class="btn">Guardar</button></div>
+          </form>
+        </div>
+        <div id="ordenes-consulta" class="tab-content">
+          <div class="table-wrap"><table>
+            <thead><tr><th>ID</th><th>Número</th><th>Fecha aprobación</th><th>Estado</th></tr></thead>
+            <tbody>
+              <tr><td>500</td><td>ORD-2025-030</td><td>2025-08-23</td><td>En proceso</td></tr>
+              <tr><td>501</td><td>ORD-2025-031</td><td>2025-08-24</td><td>Completada</td></tr>
+            </tbody>
+          </table></div>
+        </div>
+        <div id="ordenes-edicion" class="tab-content">
+          <form class="grid">
+            <div class="full"><label>Selecciona orden</label><select><option>500 - ORD-2025-030</option><option>501 - ORD-2025-031</option></select></div>
+            <div><label>Estado</label><select><option selected>En proceso</option><option>Completada</option><option>Cancelada</option></select></div>
+            <div class="full actions"><button class="btn">Actualizar</button></div>
+          </form>
+        </div>
+        <div id="ordenes-eliminacion" class="tab-content">
+          <div class="table-wrap"><table>
+            <thead><tr><th></th><th>ID</th><th>Número</th><th>Estado</th></tr></thead>
+            <tbody>
+              <tr><td><input type="checkbox" /></td><td>500</td><td>ORD-2025-030</td><td>En proceso</td></tr>
+              <tr><td><input type="checkbox" /></td><td>501</td><td>ORD-2025-031</td><td>Completada</td></tr>
+            </tbody>
+          </table></div>
+          <div class="actions"><button class="btn alt">Eliminar seleccionados</button></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MUESTRAS -->
+    <section id="muestras" class="module">
+      <div class="card">
+        <h2>Muestras</h2>
+        <p class="muted">Registro de muestras asociadas a órdenes.</p>
+        <div class="tabs">
+          <button data-tab="muestras-captura">Captura</button>
+          <button data-tab="muestras-consulta">Consulta</button>
+          <button data-tab="muestras-edicion">Edición</button>
+          <button data-tab="muestras-eliminacion">Eliminación</button>
+        </div>
+        <div id="muestras-captura" class="tab-content">
+          <form class="grid">
+            <div><label>Código muestra</label><input placeholder="MS-AG-001" /></div>
+            <div><label>Orden (ID)</label><input type="number" placeholder="500" /></div>
+            <div><label>Tipo</label><input placeholder="Agua / Suelo" /></div>
+            <div><label>Lugar muestreo</label><input placeholder="Río Guatapurí" /></div>
+            <div><label>Fecha muestreo</label><input type="date" /></div>
+            <div><label>Hora muestreo</label><input type="time" /></div>
+            <div class="full"><label>Recipiente</label><input placeholder="Plástico estéril" /></div>
+            <div class="full actions"><button class="btn">Guardar</button></div>
+          </form>
+        </div>
+        <div id="muestras-consulta" class="tab-content">
+          <div class="table-wrap"><table>
+            <thead><tr><th>ID</th><th>Código</th><th>Orden</th><th>Tipo</th><th>Lugar</th><th>Fecha</th><th>Hora</th><th>Recipiente</th></tr></thead>
+            <tbody>
+              <tr><td>900</td><td>MS-AG-001</td><td>500</td><td>Agua</td><td>Río Guatapurí</td><td>2025-08-24</td><td>08:30</td><td>Plástico estéril</td></tr>
+              <tr><td>901</td><td>MS-SL-002</td><td>501</td><td>Suelo</td><td>Parcela 7</td><td>2025-08-24</td><td>09:10</td><td>Bolsas zip</td></tr>
+            </tbody>
+          </table></div>
+        </div>
+        <div id="muestras-edicion" class="tab-content">
+          <form class="grid">
+            <div class="full"><label>Selecciona muestra</label><select><option>900 - MS-AG-001</option><option>901 - MS-SL-002</option></select></div>
+            <div><label>Tipo</label><input value="Agua" /></div>
+            <div><label>Lugar</label><input value="Río Guatapurí" /></div>
+            <div><label>Fecha</label><input type="date" value="2025-08-24" /></div>
+            <div><label>Hora</label><input type="time" value="08:30" /></div>
+            <div class="full"><label>Recipiente</label><input value="Plástico estéril" /></div>
+            <div class="full actions"><button class="btn">Actualizar</button></div>
+          </form>
+        </div>
+        <div id="muestras-eliminacion" class="tab-content">
+          <div class="table-wrap"><table>
+            <thead><tr><th></th><th>ID</th><th>Código</th><th>Tipo</th></tr></thead>
+            <tbody>
+              <tr><td><input type="checkbox" /></td><td>900</td><td>MS-AG-001</td><td>Agua</td></tr>
+              <tr><td><input type="checkbox" /></td><td>901</td><td>MS-SL-002</td><td>Suelo</td></tr>
+            </tbody>
+          </table></div>
+          <div class="actions"><button class="btn alt">Eliminar seleccionados</button></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESULTADOS -->
+    <section id="resultados" class="module">
+      <div class="card">
+        <h2>Resultados</h2>
+        <p class="muted">Valores obtenidos por análisis.</p>
+        <div class="tabs">
+          <button data-tab="resultados-captura">Captura</button>
+          <button data-tab="resultados-consulta">Consulta</button>
+          <button data-tab="resultados-edicion">Edición</button>
+          <button data-tab="resultados-eliminacion">Eliminación</button>
+        </div>
+        <div id="resultados-captura" class="tab-content">
+          <form class="grid">
+            <div><label>Muestra (ID)</label><input type="number" placeholder="900" /></div>
+            <div><label>Parámetro</label><input placeholder="pH" /></div>
+            <div><label>Valor</label><input placeholder="7.2" /></div>
+            <div><label>Unidades</label><input placeholder="pH / mg/L / UFC" /></div>
+            <div><label>Conforme</label><select><option>Sí</option><option>No</option></select></div>
+            <div class="full"><label>Fecha cierre</label><input type="date" /></div>
+            <div class="full actions"><button class="btn">Guardar</button></div>
+          </form>
+        </div>
+        <div id="resultados-consulta" class="tab-content">
+          <div class="table-wrap"><table>
+            <thead><tr><th>ID</th><th>Muestra</th><th>Parámetro</th><th>Valor</th><th>Unidades</th><th>Conforme</th><th>Fecha cierre</th></tr></thead>
+            <tbody>
+              <tr><td>3000</td><td>900</td><td>pH</td><td>7.2</td><td>pH</td><td>Sí</td><td>2025-08-25</td></tr>
+              <tr><td>3001</td><td>901</td><td>Coliformes</td><td>180</td><td>UFC/100mL</td><td>No</td><td>2025-08-25</td></tr>
+            </tbody>
+          </table></div>
+        </div>
+        <div id="resultados-edicion" class="tab-content">
+          <form class="grid">
+            <div class="full"><label>Selecciona resultado</label><select><option>3000</option><option>3001</option></select></div>
+            <div><label>Valor</label><input value="7.2" /></div>
+            <div><label>Unidades</label><input value="pH" /></div>
+            <div><label>Conforme</label><select><option selected>Sí</option><option>No</option></select></div>
+            <div class="full"><label>Fecha cierre</label><input type="date" value="2025-08-25" /></div>
+            <div class="full actions"><button class="btn">Actualizar</button></div>
+          </form>
+        </div>
+        <div id="resultados-eliminacion" class="tab-content">
+          <div class="table-wrap"><table>
+            <thead><tr><th></th><th>ID</th><th>Muestra</th><th>Parámetro</th></tr></thead>
+            <tbody>
+              <tr><td><input type="checkbox" /></td><td>3000</td><td>900</td><td>pH</td></tr>
+              <tr><td><input type="checkbox" /></td><td>3001</td><td>901</td><td>Coliformes</td></tr>
+            </tbody>
+          </table></div>
+          <div class="actions"><button class="btn alt">Eliminar seleccionados</button></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INFORMES -->
+    <section id="informes" class="module">
+      <div class="card">
+        <h2>Informes</h2>
+        <p class="muted">Documentos generados con resultados.</p>
+        <div class="tabs">
+          <button data-tab="informes-captura">Captura</button>
+          <button data-tab="informes-consulta">Consulta</button>
+          <button data-tab="informes-edicion">Edición</button>
+          <button data-tab="informes-eliminacion">Eliminación</button>
+        </div>
+        <div id="informes-captura" class="tab-content">
+          <form class="grid">
+            <div><label>Código informe</label><input placeholder="INF-2025-010" /></div>
+            <div><label>Fecha emisión</label><input type="date" /></div>
+            <div><label>Versión</label><input type="number" min="1" placeholder="1" /></div>
+            <div class="full"><label>Emitido por (ID Usuario)</label><input type="number" placeholder="1" /></div>
+            <div class="full actions"><button class="btn">Guardar</button></div>
+          </form>
+        </div>
+        <div id="informes-consulta" class="tab-content">
+          <div class="table-wrap"><table>
+            <thead><tr><th>ID</th><th>Código</th><th>Emisión</th><th>Versión</th><th>Usuario</th></tr></thead>
+            <tbody>
+              <tr><td>700</td><td>INF-2025-010</td><td>2025-08-25</td><td>1</td><td>1</td></tr>
+              <tr><td>701</td><td>INF-2025-011</td><td>2025-08-25</td><td>2</td><td>2</td></tr>
+            </tbody>
+          </table></div>
+        </div>
+        <div id="informes-edicion" class="tab-content">
+          <form class="grid">
+            <div class="full"><label>Selecciona informe</label><select><option>700 - INF-2025-010</option><option>701 - INF-2025-011</option></select></div>
+            <div><label>Versión</label><input type="number" value="1" /></div>
+            <div class="full actions"><button class="btn">Actualizar</button></div>
+          </form>
+        </div>
+        <div id="informes-eliminacion" class="tab-content">
+          <div class="table-wrap"><table>
+            <thead><tr><th></th><th>ID</th><th>Código</th><th>Versión</th></tr></thead>
+            <tbody>
+              <tr><td><input type="checkbox" /></td><td>700</td><td>INF-2025-010</td><td>1</td></tr>
+              <tr><td><input type="checkbox" /></td><td>701</td><td>INF-2025-011</td><td>2</td></tr>
+            </tbody>
+          </table></div>
+          <div class="actions"><button class="btn alt">Eliminar seleccionados</button></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ENTREGAS -->
+    <section id="entregas" class="module">
+      <div class="card">
+        <h2>Entregas</h2>
+        <p class="muted">Historial de entrega de informes.</p>
+        <div class="tabs">
+          <button data-tab="entregas-captura">Captura</button>
+          <button data-tab="entregas-consulta">Consulta</button>
+          <button data-tab="entregas-edicion">Edición</button>
+          <button data-tab="entregas-eliminacion">Eliminación</button>
+        </div>
+        <div id="entregas-captura" class="tab-content">
+          <form class="grid">
+            <div><label>Informe (ID)</label><input type="number" placeholder="700" /></div>
+            <div><label>Fecha entrega</label><input type="date" /></div>
+            <div><label>Medio</label><input placeholder="Correo electrónico / Físico" /></div>
+            <div class="full"><label>Recibido por</label><input placeholder="Nombre del receptor" /></div>
+            <div class="full actions"><button class="btn">Guardar</button></div>
+          </form>
+        </div>
+        <div id="entregas-consulta" class="tab-content">
+          <div class="table-wrap"><table>
+            <thead><tr><th>ID</th><th>Informe</th><th>Fecha</th><th>Medio</th><th>Recibido por</th></tr></thead>
+            <tbody>
+              <tr><td>1000</td><td>700</td><td>2025-08-25</td><td>Correo electrónico</td><td>Ana Ruiz</td></tr>
+              <tr><td>1001</td><td>701</td><td>2025-08-25</td><td>Físico</td><td>Carlos Mora</td></tr>
+            </tbody>
+          </table></div>
+        </div>
+        <div id="entregas-edicion" class="tab-content">
+          <form class="grid">
+            <div class="full"><label>Selecciona entrega</label><select><option>1000</option><option>1001</option></select></div>
+            <div><label>Medio</label><input value="Correo electrónico" /></div>
+            <div class="full actions"><button class="btn">Actualizar</button></div>
+          </form>
+        </div>
+        <div id="entregas-eliminacion" class="tab-content">
+          <div class="table-wrap"><table>
+            <thead><tr><th></th><th>ID</th><th>Informe</th><th>Fecha</th></tr></thead>
+            <tbody>
+              <tr><td><input type="checkbox" /></td><td>1000</td><td>700</td><td>2025-08-25</td></tr>
+              <tr><td><input type="checkbox" /></td><td>1001</td><td>701</td><td>2025-08-25</td></tr>
+            </tbody>
+          </table></div>
+          <div class="actions"><button class="btn alt">Eliminar seleccionados</button></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+  <footer>Demo de interfaz estática (HTML/CSS/JS) – CRUD por pestañas con datos de ejemplo.</footer>
+</body>
+</html>
